@@ -1,0 +1,313 @@
+/* Gift Animation Styles
+ * Includes swing, fight, bounce, and a cinematic lion walking scene
+ */
+
+/* Swing Animation for Girl on Swing */
+.gift-swing-container {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+}
+.swing-rope {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 40px;
+  background: #8B4513;
+  transform-origin: top center;
+  animation: swingRope 2s ease-in-out infinite;
+}
+.swing-seat {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  transform-origin: top center;
+  animation: swingSeat 2s ease-in-out infinite;
+}
+@keyframes swingRope {
+  0%, 100% { transform: translateX(-50%) rotate(-15deg); }
+  50% { transform: translateX(-50%) rotate(15deg); }
+}
+@keyframes swingSeat {
+  0%, 100% { transform: translateX(-50%) rotate(-15deg); }
+  50% { transform: translateX(-50%) rotate(15deg); }
+}
+
+/* Fight Animation for Cat vs Bulldog */
+.gift-fight-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 120px;
+  margin: 0 auto;
+}
+.cat-fighter {
+  font-size: 1.5rem;
+  animation: punchLeft 1.5s ease-in-out infinite;
+}
+.bulldog-fighter {
+  font-size: 1.5rem;
+  animation: punchRight 1.5s ease-in-out infinite reverse;
+}
+.vs-text {
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #ff4444;
+  animation: flash 0.5s ease-in-out infinite;
+}
+@keyframes punchLeft {
+  0%, 70%, 100% { transform: translateX(0) scale(1); }
+  15% { transform: translateX(5px) scale(1.1); }
+  30% { transform: translateX(-2px) scale(0.95); }
+}
+@keyframes punchRight {
+  0%, 70%, 100% { transform: translateX(0) scale(1); }
+  15% { transform: translateX(-5px) scale(1.1); }
+  30% { transform: translateX(2px) scale(0.95); }
+}
+@keyframes flash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Bounce Animation for Laughing Hat */
+.gift-animation-bounce {
+  display: inline-block;
+  animation: bounceHat 1s ease-in-out infinite;
+}
+@keyframes bounceHat {
+  0%, 60%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-10px) rotate(-5deg); }
+  45% { transform: translateY(-5px) rotate(5deg); }
+}
+
+/* Sent Gift Float Animation (default) */
+.gift-sent-animation {
+  animation: floatUpFade 3s ease-out forwards;
+}
+.gift-float-up {
+  animation: floatUp 3s ease-out forwards;
+}
+@keyframes floatUpFade {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.2) translateY(-100px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8) translateY(-200px);
+  }
+}
+@keyframes floatUp {
+  0% {
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.3) translateY(-80px) rotate(180deg);
+  }
+  100% {
+    transform: scale(0.5) translateY(-160px) rotate(360deg);
+  }
+}
+
+/* Hover speed-ups */
+.gift-animation-swing:hover .swing-seat { animation-duration: 1s; }
+.gift-animation-fight:hover .cat-fighter,
+.gift-animation-fight:hover .bulldog-fighter { animation-duration: 0.8s; }
+.gift-animation-bounce:hover { animation-duration: 0.6s; }
+
+/* Rose Glow Effect */
+.gift-rose { position: relative; }
+.gift-rose::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle, rgba(255, 182, 193, 0.3) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  animation: roseGlow 2s ease-in-out infinite;
+}
+@keyframes roseGlow {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+  50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.6; }
+}
+
+/* Sparkle Effect for Epic and Legendary Gifts */
+.gift-sparkle { position: relative; overflow: visible; }
+.gift-sparkle::before {
+  content: '✨';
+  position: absolute;
+  top: -10px; right: -10px;
+  font-size: 1rem;
+  animation: sparkle 2s ease-in-out infinite;
+}
+.gift-sparkle::after {
+  content: '⭐';
+  position: absolute;
+  bottom: -10px; left: -10px;
+  font-size: 0.8rem;
+  animation: sparkle 2s ease-in-out infinite reverse;
+}
+@keyframes sparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.7; }
+  50% { transform: scale(1.2) rotate(180deg); opacity: 1; }
+}
+
+/* Gift Button Pulse */
+.gift-button-pulse { animation: buttonPulse 2s ease-in-out infinite; }
+@keyframes buttonPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Loading Spinner */
+.gift-loading {
+  display: inline-block;
+  width: 20px; height: 20px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #ff69b4;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* ---------- Lion Cinematic Scene ---------- */
+
+/* Small preview on the card */
+.gift-lion-mini {
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* Overlay container */
+.gift-lion-overlay {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: lionOverlayFade 6s ease-in-out forwards;
+}
+@keyframes lionOverlayFade {
+  0% { opacity: 0; transform: scale(0.98); }
+  10% { opacity: 1; transform: scale(1); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+/* Scene box */
+.gift-lion-scene {
+  position: relative;
+  width: min(90vw, 720px);
+  height: 320px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+}
+
+/* Jungle background image */
+.gift-lion-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: saturate(1.2) contrast(1.05) brightness(0.95);
+  transform: scale(1.05);
+  object-fit: cover;
+  animation: junglePan 12s linear infinite;
+}
+@keyframes junglePan {
+  0% { transform: scale(1.1) translateX(0); }
+  50% { transform: scale(1.1) translateX(-2%); }
+  100% { transform: scale(1.1) translateX(0); }
+}
+
+/* Path the lion walks on */
+.gift-lion-path {
+  position: absolute;
+  bottom: 24px;
+  left: -220px; /* start off-screen */
+  width: 220px;
+  height: 160px;
+  animation: lionWalkAcross 5.6s ease-in-out forwards;
+}
+@keyframes lionWalkAcross {
+  0% { transform: translateX(0); }
+  30% { transform: translateX(320px); }
+  60% { transform: translateX(640px); }
+  100% { transform: translateX(940px); } /* move across scene */
+}
+
+/* The lion character */
+.gift-lion {
+  position: relative;
+  width: 200px;
+  height: 140px;
+  animation: lionBop 0.9s ease-in-out infinite;
+}
+@keyframes lionBop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.gift-lion-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200px;
+  height: 120px;
+  object-fit: cover;
+  filter: saturate(1.1) contrast(1.05);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+/* Cub being carried */
+.gift-lion-cub {
+  position: absolute;
+  bottom: 36px;
+  left: 104px;
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  transform-origin: center;
+  animation: cubSway 1.2s ease-in-out infinite;
+  filter: saturate(1.1);
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+}
+@keyframes cubSway {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(-2deg) translateY(2px); }
+}
+
+/* Roar text effect */
+.gift-lion-roar {
+  position: absolute;
+  top: 8px;
+  left: 130px;
+  color: #ffd166;
+  background: rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,209,102,0.6);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  animation: roarPulse 1.1s ease-in-out infinite;
+}
+@keyframes roarPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
